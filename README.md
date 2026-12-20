@@ -1,10 +1,6 @@
 # ClimateScope
 Scientific data analysis and visualization of historical climate patterns in Nepal (1991–2020)
 
-# ClimateScope
-
-A scientific data analysis and visualization system for investigating historical climate patterns in Nepal.
-
 ## Project Overview
 
 ClimateScope is a Python-based application designed to analyze historical temperature and rainfall patterns across Nepal from 1991 to 2020.
