@@ -43,3 +43,10 @@ data/boundaries/*
 
 # Testing cache
 .pytest_cache/
+
+# Environment variables
+.env
+
+# Scientific datasets
+*.nc
+*.nc4
