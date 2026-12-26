@@ -36,7 +36,24 @@ Nepal — Seven Provinces
 
 ## Project Status
 
-Under active development. The initial development environment and Streamlit application have been created. Climate data acquisition and scientific analysis are pending.
+ClimateScope is under active development.
+
+Completed:
+- Python development environment and GitHub setup
+- Initial Streamlit interface
+- ERA5-Land data acquisition for 1991
+- NetCDF data loading with Xarray
+- Initial geographical subsetting
+
+In progress:
+- Climate variable metadata inspection
+- Scientific data validation and preprocessing
+
+Planned:
+- Full 1991–2020 dataset
+- Statistical and seasonal analysis
+- Province-level geographical visualization
+- Interactive Streamlit dashboard
 
 ## Author
 
