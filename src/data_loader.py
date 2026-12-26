@@ -20,9 +20,9 @@ print ("maximum latitude:", nepal_data.latitude.max().item())
 print ("minimum longitude:", nepal_data.longitude.min().item())
 print ("maximum longitude:", nepal_data.longitude.max().item())
 
-#inspect the nearest original coordinates to the requested boundaries
+'''inspect the nearest original coordinates to the requested boundaries
 print(repr(dataset.latitude.sel(latitude=31, method="nearest").item()))
-print(repr(dataset.latitude.sel(latitude=26, method="nearest").item()))
+print(repr(dataset.latitude.sel(latitude=26, method="nearest").item()))'''
 
 #save the regional dataset without modifying the original data
 nepal_data.to_netcdf("data/processed/nepal_bbox_1991.nc")
