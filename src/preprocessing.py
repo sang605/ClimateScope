@@ -42,3 +42,39 @@ print("mean temperature(C):", temperature_celsius.mean().item())
 
 #verify converted units
 print("converted units:", temperature_celsius.attrs["units"])
+
+
+#inspect precipitation statistics before unit conversion
+print("minimum precipitation (m):", dataset["tp"].min().item())
+print("maximum precipitation (m):", dataset["tp"].max().item())
+print("mean precipitation (m):", dataset["tp"].mean().item())
+
+#extract the number of days in each month
+days_in_month= dataset["valid_time"].dt.days_in_month
+#inspect the number of days
+print("days in each month:")
+print(days_in_month.values)
+
+#convert daily precipitation in metres to montly millimeters
+precipitation_mm= dataset["tp"] * 1000 *days_in_month
+
+#update precipitation metadata
+precipitation_mm.attrs={
+    "long_name": "monthly total precipitation",
+    "units": "mm",
+    "description": "Total precipitation accumulated over each month"
+
+}
+
+#inspect precipitation after conversion
+print("minimum monthly precipitation (mm):",
+precipitation_mm.min().item())
+
+print("maximum monthly precipitation (mm):", 
+precipitation_mm.max().item())
+
+print("mean montly precipitation(mm):", 
+precipitation_mm.mean().item())
+
+print("converted units:", precipitation_mm.attrs["units"])
+print("precipitation dimensions", precipitation_mm.sizes)
