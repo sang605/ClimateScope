@@ -21,3 +21,24 @@ print(dataset["t2m"].isnull().sum().item())
 #inspect missing values in precipitation data
 print("missing precipitation values:")
 print(dataset["tp"].isnull().sum().item())
+
+#inspect temperature statistics before unit conversion
+print("minimum temperature(k):", dataset["t2m"].min().item())
+print("maximum temperature(k):", dataset["t2m"].max().item())
+print("mean temperature(k):", dataset["t2m"].mean().item())
+
+#convert temperature from Kelvin to Celsius
+temperature_celsius= dataset["t2m"] -273.15
+
+#update metadata to reflect the converted units
+temperature_celsius.attrs= dataset["t2m"].attrs.copy()
+temperature_celsius.attrs["units"]= "degC"
+temperature_celsius.attrs.pop("GRIB_units", None)
+
+#inspect temperature statistics after conversion
+print("minimum temperature(C):", temperature_celsius.min().item())
+print("maximum temperature(C):", temperature_celsius.max().item())
+print("mean temperature(C):", temperature_celsius.mean().item())
+
+#verify converted units
+print("converted units:", temperature_celsius.attrs["units"])
